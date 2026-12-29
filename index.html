@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Ramya D — Interactive 3D Digital Workspace Portfolio: Machine Learning Research, NLP, Cloud &amp; Software Engineering." />
+  <title>Ramya D — 3D Digital Workspace Portfolio</title>
+
+  <!-- Crisp Editorial + Technical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Reading Progress Rule -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ======================== ARCHITECTURAL NAVIGATION BAR ======================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="Ramya D home">
+        <span class="brand-stamp" aria-hidden="true">RD</span>
+        <span class="brand-meta">
+          <strong>RAMYA D</strong>
+          <small id="istClock">BLR · 12.97°N</small>
+        </span>
+      </a>
+
+      <!-- Desktop Inline Index Links -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#about" class="dnav-link"><span>01</span>Profile</a>
+        <a href="#work" class="dnav-link"><span>02</span>Projects</a>
+        <a href="#experience" class="dnav-link"><span>03</span>Experience</a>
+        <a href="#skills" class="dnav-link"><span>04</span>Skills</a>
+        <a href="#credentials" class="dnav-link"><span>05</span>Certs</a>
+        <a href="#contact" class="dnav-link"><span>06</span>Contact</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="nav-actions">
+        <!-- Replace href with your exact GitHub profile URL (e.g. https://github.com/yourusername) -->
+        <a href="https://github.com/Ramya-Devaraja" target="_blank" rel="noopener noreferrer" class="icon-btn github-link" data-github-link aria-label="GitHub profile" title="Open GitHub Profile">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"></path>
+          </svg>
+        </a>
+
+        <button type="button" class="theme-switch" id="themeToggle" aria-label="Toggle Day / Night Studio lighting" title="Toggle Day / Night Studio lighting (or click the lamp on the 3D desk!)">
+          <span class="ts-dot" aria-hidden="true"></span>
+          <span id="themeLabel">Night Studio</span>
+        </button>
+
+        <button type="button" class="resume-btn" id="openResumeBtn">
+          <span>Resume</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+
+        <!-- Hamburger Toggle (Appears on Tablet Portrait / Split-Screen / Android <= 940px) -->
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-Over Mobile / Android Hamburger Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation menu" hidden>
+    <div class="drawer-head">
+      <div class="drawer-brand">
+        <span class="brand-stamp sm" aria-hidden="true">RD</span>
+        <div>
+          <strong>RAMYA D</strong>
+          <small>INDEX · REV 2026</small>
+        </div>
+      </div>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close navigation menu">✕</button>
+    </div>
+
+    <nav class="drawer-links">
+      <a href="#about" class="drawer-link"><span>01</span><strong>Profile &amp; Objective</strong><i>→</i></a>
+      <a href="#work" class="drawer-link"><span>02</span><strong>Selected Projects</strong><i>→</i></a>
+      <a href="#experience" class="drawer-link"><span>03</span><strong>Experience &amp; Edu</strong><i>→</i></a>
+      <a href="#skills" class="drawer-link"><span>04</span><strong>Technical Skills</strong><i>→</i></a>
+      <a href="#credentials" class="drawer-link"><span>05</span><strong>Certifications</strong><i>→</i></a>
+      <a href="#contact" class="drawer-link"><span>06</span><strong>Contact &amp; Links</strong><i>→</i></a>
+    </nav>
+
+    <div class="drawer-footer">
+      <!-- Replace href with your exact GitHub profile URL -->
+      <a href="https://github.com/Ramya-Devaraja" target="_blank" rel="noopener noreferrer" class="drawer-action" data-github-link>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"></path>
+        </svg>
+        <span>GitHub Profile ↗</span>
+      </a>
+      <button type="button" class="drawer-action primary" id="drawerResumeBtn">
+        <span>Open Resume View ↗</span>
+      </button>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- ======================== SPECIMEN HERO ======================== -->
+    <section class="hero" aria-label="Introduction">
+      <div class="container">
+        <div class="dossier-meta-bar">
+          <span>3D DIGITAL WORKSPACE · INTERACTIVE PORTFOLIO</span>
+          <span class="meta-status"><i class="status-sq"></i> OPEN TO ROLES · BENGALURU</span>
+          <span>NMIT · B.E. ISE · 2022–2026</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy reveal-up">
+            <span class="stamp-tag">PORTFOLIO · VOL. 2026</span>
+
+            <h1 class="hero-title">
+              Ramya D<span class="accent-dot">.</span><br />
+              <span class="title-outline">Systems,</span> ML<br />
+              &amp; <span class="accent-cobalt">Cloud</span> Craft.
+            </h1>
+
+            <div class="typing-line" aria-live="polite">
+              <span class="mono-label typing-prefix">&gt;_</span>
+              <span id="typingRole" class="typing-text">ML Researcher &amp; Author</span>
+              <span class="typing-cursor" aria-hidden="true"></span>
+            </div>
+
+            <p class="hero-lead">
+              Information Science &amp; Engineering graduate from <strong>NMIT, Bengaluru</strong>
+              (<strong>8.69 CGPA</strong>) and published researcher building concept-drift neural
+              networks, extractive NLP pipelines, and reliable cloud &amp; database foundations.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#work" class="btn-solid">
+                <span>View Case Studies</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <!-- Replace href with your exact GitHub profile URL -->
+              <a href="https://github.com/Ramya-Devaraja" target="_blank" rel="noopener noreferrer" class="btn-frame" data-github-link>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"></path>
+                </svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="btn-frame subtle">
+                <span>LinkedIn ↗</span>
+              </a>
+            </div>
+
+            <div class="spec-strip">
+              <div class="spec-cell">
+                <strong data-count="8.69" data-decimals="2">8.69</strong>
+                <span>B.E. CGPA</span>
+              </div>
+              <div class="spec-cell">
+                <strong data-count="89.5" data-decimals="1" data-suffix="%">89.5%</strong>
+                <span>ML Accuracy</span>
+              </div>
+              <div class="spec-cell">
+                <strong data-count="1" data-decimals="0">1</strong>
+                <span>Published Paper</span>
+              </div>
+              <div class="spec-cell">
+                <strong data-count="3" data-decimals="0">3</strong>
+                <span>Credentials</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Isometric Digital Workspace -->
+          <div class="hero-stage reveal-up" style="--delay: 0.08s;">
+            <div class="draft-plate workspace-plate">
+              <div class="plate-head">
+                <span class="mono-label"><i class="rec-dot"></i> 3D WORKSPACE · CLICK OBJECTS</span>
+                <span class="mono-label">LAMP = NIGHT MODE</span>
+              </div>
+
+              <div class="canvas-wrap workspace-wrap" id="workspaceWrap">
+                <canvas id="workspaceCanvas" aria-label="Interactive 3D isometric digital workspace desk. Click the dual monitors for projects, the floating cloud for certifications, the notebook for experience and education, the database stack for skills, the card for contact, or the desk lamp to toggle Night Studio mode."></canvas>
+                <div class="desk-tooltip" id="deskTooltip" role="status" aria-live="polite"></div>
+              </div>
+
+              <div class="desk-chip-bar" aria-label="Interactive workspace shortcuts">
+                <button type="button" class="desk-chip" data-desk-target="monitors">Monitors · Work</button>
+                <button type="button" class="desk-chip" data-desk-target="cloud">Cloud · Certs</button>
+                <button type="button" class="desk-chip" data-desk-target="notebook">Notes · Edu</button>
+                <button type="button" class="desk-chip" data-desk-target="database">DB · Skills</button>
+                <button type="button" class="desk-chip lamp-chip" data-desk-target="lamp">Lamp · Mode</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== EDITORIAL TICKER STRIP ======================== -->
+    <div class="ticker-band" aria-hidden="true">
+      <div class="ticker-track">
+        <span>B.E. ISE · 8.69 CGPA</span><i>◆</i>
+        <span>PUBLISHED ADNN RESEARCH PAPER</span><i>◆</i>
+        <span>SMART SCAN AI · ~85% ROUGE</span><i>◆</i>
+        <span>BODYCLONE ML INTERN · 89.5%</span><i>◆</i>
+        <span>GOOGLE CLOUD LAUNCHPAD</span><i>◆</i>
+        <span>AWS CLOUD SECURITY</span><i>◆</i>
+        <span>DBMS · WINGSPAN VERIFIED</span><i>◆</i>
+        <span>CORE JAVA · SQL · PYTHON</span><i>◆</i>
+        <span>B.E. ISE · 8.69 CGPA</span><i>◆</i>
+        <span>PUBLISHED ADNN RESEARCH PAPER</span><i>◆</i>
+        <span>SMART SCAN AI · ~85% ROUGE</span><i>◆</i>
+        <span>BODYCLONE ML INTERN · 89.5%</span><i>◆</i>
+        <span>GOOGLE CLOUD LAUNCHPAD</span><i>◆</i>
+        <span>AWS CLOUD SECURITY</span><i>◆</i>
+        <span>DBMS · WINGSPAN VERIFIED</span><i>◆</i>
+        <span>CORE JAVA · SQL · PYTHON</span><i>◆</i>
+      </div>
+    </div>
+
+    <!-- ======================== 01 / PROFILE & OBJECTIVE ======================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="sec-head reveal-up">
+          <div class="sec-index">01</div>
+          <div>
+            <span class="mono-label">DOSSIER · PROFILE &amp; OBJECTIVE</span>
+            <h2 class="sec-title">Curiosity structured by <span class="accent-cobalt">fundamentals.</span></h2>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <!-- Left Spec Sheet -->
+          <aside class="paper-card spec-sheet reveal-up">
+            <div class="card-corner-label">SPEC / ID-01</div>
+            <div class="id-monogram">RD</div>
+            <h3>Ramya D</h3>
+            <p class="id-sub">Information Science &amp; Engineering</p>
+
+            <dl class="spec-list">
+              <div><dt>Institution</dt><dd>NMIT, Bengaluru</dd></div>
+              <div><dt>Term</dt><dd>Dec 2022 – Jun 2026</dd></div>
+              <div><dt>CGPA</dt><dd class="val-accent">8.69 / 10</dd></div>
+              <div><dt>Location</dt><dd>Bengaluru, IN</dd></div>
+              <div><dt>Focus</dt><dd>ML · Cloud · Java · SQL</dd></div>
+            </dl>
+          </aside>
+
+          <!-- Right Clean Objective & 3 Architectural Pillars -->
+          <div class="profile-right">
+            <article class="paper-card objective-box reveal-up" style="--delay: 0.05s;">
+              <div class="card-corner-label">OBJECTIVE STATEMENT</div>
+              <p class="objective-text">
+                Aspiring engineer with foundational skills in <strong>cloud computing</strong>,
+                <strong>software development</strong>, <strong>databases</strong>, and
+                <strong>problem-solving</strong>. Having pursued a B.E. in Information Science and
+                Engineering, I am passionate about learning new concepts and applying them to create
+                practical, useful solutions. I am eager to join a collaborative team where I can
+                develop my skills, contribute meaningfully, and build reliable systems.
+              </p>
+
+              <!-- 3-Node Horizontal Journey Mini-Timeline -->
+              <div class="mini-timeline" aria-label="Career journey highlights">
+                <div class="mt-node">
+                  <span class="mt-dot"></span>
+                  <span class="mt-year">2020 – 2022</span>
+                  <strong>PU (PCMB) · 90%</strong>
+                  <small>Creative PU College</small>
+                </div>
+                <div class="mt-node active">
+                  <span class="mt-dot"></span>
+                  <span class="mt-year">2022 – 2026</span>
+                  <strong>B.E. ISE · 8.69 CGPA</strong>
+                  <small>NMIT, Bengaluru</small>
+                </div>
+                <div class="mt-node">
+                  <span class="mt-dot"></span>
+                  <span class="mt-year">JAN – FEB 2026</span>
+                  <strong>ML Intern · 89.5%</strong>
+                  <small>BodyClone Innovations</small>
+                </div>
+              </div>
+            </article>
+
+            <div class="pillar-grid">
+              <div class="paper-card pillar-item reveal-up" style="--delay: 0.08s;">
+                <span class="pillar-tag">A / ML RESEARCH</span>
+                <h4>Adaptive Intelligence</h4>
+                <p>Trained, evaluated, and published an enhanced concept-drift detection framework using Python, TensorFlow, and Scikit-learn.</p>
+              </div>
+              <div class="paper-card pillar-item reveal-up" style="--delay: 0.12s;">
+                <span class="pillar-tag">B / CLOUD &amp; DATA</span>
+                <h4>Structured Foundations</h4>
+                <p>Certified across Google Cloud, AWS Security Foundations, and DBMS—paired with SQL, MySQL, and Core Java OOP.</p>
+              </div>
+              <div class="paper-card pillar-item reveal-up" style="--delay: 0.16s;">
+                <span class="pillar-tag">C / DELIVERY</span>
+                <h4>Measured Outcomes</h4>
+                <p>89.5% ML crop prediction accuracy, ~85% ROUGE relevance, and 60% faster document comprehension.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 02 / SELECTED PROJECTS ======================== -->
+    <section class="section section-tinted" id="work">
+      <div class="container">
+        <div class="sec-head sec-head-split reveal-up">
+          <div class="sec-head-left">
+            <div class="sec-index">02</div>
+            <div>
+              <span class="mono-label">ARCHIVE · CASE STUDIES &amp; INTERACTIVE LABS</span>
+              <h2 class="sec-title">Featured <span class="accent-cobalt">research</span> &amp; builds.</h2>
+            </div>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All (4)</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="dl">Deep Learning</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="nlp">NLP</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ml">Applied ML</button>
+          </div>
+        </div>
+
+        <div class="projects-list" id="projectsList">
+          <!-- Case Study 01: Enhanced ADNN -->
+          <article class="paper-card case-card reveal-up" data-category="dl">
+            <div class="case-stripe stripe-vermilion"></div>
+            <div class="case-inner">
+              <div class="case-copy">
+                <div class="case-meta-row">
+                  <span class="stamp-vermilion">★ PUBLISHED PAPER</span>
+                  <span class="mono-label">CASE 01 · DEEP LEARNING</span>
+                </div>
+                <h3>Enhanced Adversarial Drift Neural Network (ADNN)</h3>
+                <p class="case-sub">Concept Drift Detection &amp; Adaptation on Streaming Data</p>
+                <p class="case-desc">
+                  Engineered an Enhanced ADNN framework combining <strong>GAN-based feature extraction</strong>,
+                  <strong>Maximum Mean Discrepancy (MMD)</strong>, and the
+                  <strong>Classifier Accuracy Drop Test (CADT)</strong> with adaptive learning to sustain
+                  model accuracy as streaming distributions shift.
+                </p>
+
+                <div class="pipeline-row" aria-label="ADNN Pipeline">
+                  <span>Stream</span><i>→</i>
+                  <span>GAN Features</span><i>→</i>
+                  <span>MMD + CADT</span><i>→</i>
+                  <span class="pipe-act">Adapt</span>
+                </div>
+
+                <div class="tag-row">
+                  <span class="spec-tag">Python</span>
+                  <span class="spec-tag">TensorFlow</span>
+                  <span class="spec-tag">Scikit-learn</span>
+                  <span class="spec-tag">GAN</span>
+                  <span class="spec-tag">MMD</span>
+                  <span class="spec-tag">CADT</span>
+                </div>
+
+                <div class="case-actions">
+                  <button type="button" class="btn-frame sm" data-modal-project="adnn">Architecture Brief →</button>
+                </div>
+              </div>
+
+              <div class="lab-box">
+                <div class="lab-top">
+                  <span class="mono-label"><i class="sq-verm"></i> LIVE DRIFT MONITOR</span>
+                  <span class="mono-label">SIMULATION</span>
+                </div>
+                <div class="drift-canvas-wrap">
+                  <canvas id="driftChartCanvas" aria-label="Interactive streaming accuracy visualization comparing baseline model versus Enhanced ADNN."></canvas>
+                </div>
+                <div class="drift-legend">
+                  <span><i class="lg-line cobalt"></i> Enhanced ADNN</span>
+                  <span><i class="lg-line muted"></i> Static Baseline</span>
+                  <span id="driftStatusBadge" class="badge-live">Stream Stable</span>
+                </div>
+                <div class="lab-btns">
+                  <button type="button" class="btn-solid sm" id="triggerDriftBtn">Trigger Drift Event</button>
+                  <button type="button" class="btn-frame sm" id="resetDriftBtn">Reset</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 02: Smart Scan AI -->
+          <article class="paper-card case-card reveal-up" data-category="nlp">
+            <div class="case-stripe stripe-cobalt"></div>
+            <div class="case-inner reverse">
+              <div class="case-copy">
+                <div class="case-meta-row">
+                  <span class="stamp-cobalt">NLP / ML SYSTEM</span>
+                  <span class="mono-label">CASE 02 · SUMMARIZATION</span>
+                </div>
+                <h3>Smart Scan AI</h3>
+                <p class="case-sub">Extractive Summarization for Medical &amp; General Reports</p>
+                <p class="case-desc">
+                  Automated summarization pipeline distilling long unstructured medical and general
+                  reports into concise summaries using <strong>TF-IDF extractive summarization</strong>
+                  with <strong>NLTK</strong>, <strong>spaCy</strong>, and <strong>Pandas</strong>.
+                </p>
+
+                <div class="metric-pair">
+                  <div class="mp-box">
+                    <strong>~85%</strong>
+                    <span>ROUGE Relevance</span>
+                  </div>
+                  <div class="mp-box">
+                    <strong>60%</strong>
+                    <span>Time Saved</span>
+                  </div>
+                </div>
+
+                <div class="tag-row">
+                  <span class="spec-tag">Python</span>
+                  <span class="spec-tag">TF-IDF</span>
+                  <span class="spec-tag">NLTK</span>
+                  <span class="spec-tag">spaCy</span>
+                  <span class="spec-tag">Pandas</span>
+                  <span class="spec-tag">ROUGE Eval</span>
+                </div>
+
+                <div class="case-actions">
+                  <button type="button" class="btn-frame sm" data-modal-project="smartscan">Pipeline Notes →</button>
+                </div>
+              </div>
+
+              <div class="lab-box">
+                <div class="lab-top">
+                  <span class="mono-label"><i class="sq-cob"></i> TF-IDF EXTRACTION LAB</span>
+                  <span class="mono-label">DEMO</span>
+                </div>
+                <div class="doc-preview" id="docPreview">
+                  <p class="doc-sentence" data-salience="low">
+                    The patient arrived at the outpatient clinic during standard morning hours and completed routine administrative intake paperwork before being escorted to the consultation room.
+                  </p>
+                  <p class="doc-sentence" data-salience="high">
+                    Clinical review confirms elevated resting blood pressure (146/92 mmHg) alongside borderline fasting glucose levels requiring structured dietary monitoring.
+                  </p>
+                  <p class="doc-sentence" data-salience="low">
+                    Prior chart records from previous visits were cross-checked by the nursing staff and archived into the department folder for standard compliance logs.
+                  </p>
+                  <p class="doc-sentence" data-salience="high">
+                    Recommended action: initiate daily home vitals tracking, schedule a follow-up metabolic panel in four weeks, and review lifestyle adjustments.
+                  </p>
+                </div>
+                <div class="scan-stats">
+                  <span id="scanWords">Original: 83 words</span>
+                  <span id="scanReduction">Click scan to extract</span>
+                </div>
+                <div class="lab-btns">
+                  <button type="button" class="btn-solid sm cobalt" id="runScanBtn">Run TF-IDF Scan</button>
+                  <button type="button" class="btn-frame sm" id="resetScanBtn">Full Text</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Compact Secondary Project Row (Case 03 + Upcoming Slot) -->
+          <div class="mini-projects-grid">
+            <article class="paper-card mini-case reveal-up" data-category="ml">
+              <div class="case-stripe stripe-cobalt"></div>
+              <div class="mini-case-body">
+                <div class="case-meta-row">
+                  <span class="stamp-cobalt">INTERNSHIP BUILD</span>
+                  <span class="mono-label">CASE 03 · 89.5% ACCURACY</span>
+                </div>
+                <h3>Crop Recommendation System</h3>
+                <p class="case-desc">
+                  Developed during my BodyClone Innovations ML internship using Python and agricultural datasets.
+                  Compared Naive Bayes, Decision Tree, KNN, and Logistic Regression to achieve <strong>89.5% accuracy</strong>.
+                </p>
+                <div class="tag-row">
+                  <span class="spec-tag">Python</span>
+                  <span class="spec-tag">Scikit-learn</span>
+                  <span class="spec-tag">Naive Bayes</span>
+                  <span class="spec-tag">KNN</span>
+                  <span class="spec-tag">Decision Tree</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="paper-card mini-case upcoming reveal-up" style="--delay: 0.06s;" data-category="all">
+              <div class="case-stripe stripe-vermilion"></div>
+              <div class="mini-case-body upcoming-inner">
+                <div class="lock-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                  </svg>
+                </div>
+                <span class="mono-label">CASE 04 · IN DEVELOPMENT</span>
+                <h3>Next Engineering Build</h3>
+                <p class="case-desc">
+                  Exploring new cloud-deployed ML and full-stack software projects. Follow progress on GitHub.
+                </p>
+                <a href="https://github.com/Ramya-Devaraja" target="_blank" rel="noopener noreferrer" class="btn-frame sm" data-github-link>
+                  Explore GitHub ↗
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 03 / EXPERIENCE & EDUCATION ======================== -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="sec-head reveal-up">
+          <div class="sec-index">03</div>
+          <div>
+            <span class="mono-label">LEDGER · EXPERIENCE &amp; ACADEMIC RECORD</span>
+            <h2 class="sec-title">Applied <span class="accent-cobalt">internship</span> &amp; milestones.</h2>
+          </div>
+        </div>
+
+        <!-- Internship Blueprint Sheet -->
+        <article class="paper-card intern-card reveal-up">
+          <div class="intern-grid">
+            <div class="intern-left">
+              <div class="case-meta-row">
+                <span class="stamp-cobalt">INDUSTRY INTERNSHIP</span>
+                <span class="mono-label">JAN 2026 – FEB 2026</span>
+              </div>
+              <h3>Machine Learning Intern</h3>
+              <p class="intern-company">BodyClone Innovations Pvt. Ltd.</p>
+              <p class="case-desc">
+                Built a <strong>Crop Recommendation System</strong> using Python and Machine Learning—performing
+                data preprocessing, feature selection, and comparative evaluation on agricultural datasets
+                across four classical classifiers.
+              </p>
+
+              <div class="model-chips">
+                <button type="button" class="model-chip active" data-model-info="Probabilistic Naive Bayes classifier used as a fast baseline for multi-class crop feature distributions.">Naive Bayes</button>
+                <button type="button" class="model-chip" data-model-info="Interpretable Decision Tree model capturing non-linear soil and climate thresholds for crop selection.">Decision Tree</button>
+                <button type="button" class="model-chip" data-model-info="K-Nearest Neighbors (KNN) predicting optimal crops via normalized feature-space similarity.">KNN</button>
+                <button type="button" class="model-chip" data-model-info="Logistic Regression evaluated with feature scaling to benchmark linear decision boundaries.">Logistic Regression</button>
+              </div>
+              <p class="model-note" id="modelNote">
+                Probabilistic Naive Bayes classifier used as a fast baseline for multi-class crop feature distributions.
+              </p>
+            </div>
+
+            <div class="intern-metric">
+              <div class="acc-ring" style="--pct: 89.5;" aria-hidden="true">
+                <div class="acc-inner">
+                  <strong>89.5%</strong>
+                  <span>ACCURACY</span>
+                </div>
+              </div>
+              <p class="acc-cap">Crop prediction accuracy achieved during evaluation.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Education Architectural Ledger -->
+        <div class="edu-ledger reveal-up">
+          <div class="ledger-row">
+            <span class="lr-year">DEC 2022 – JUN 2026</span>
+            <div class="lr-main">
+              <h4>B.E. in Information Science &amp; Engineering</h4>
+              <p>NMIT, Bengaluru</p>
+            </div>
+            <div class="lr-score">
+              <strong>8.69 CGPA</strong>
+              <div class="lr-bar"><span style="width: 86.9%;"></span></div>
+            </div>
+          </div>
+
+          <div class="ledger-row">
+            <span class="lr-year">2020 – 2022</span>
+            <div class="lr-main">
+              <h4>Pre-University (PCMB · State Board)</h4>
+              <p>Creative PU College, Udupi</p>
+            </div>
+            <div class="lr-score">
+              <strong>90%</strong>
+              <div class="lr-bar"><span style="width: 90%;"></span></div>
+            </div>
+          </div>
+
+          <div class="ledger-row">
+            <span class="lr-year">2020</span>
+            <div class="lr-main">
+              <h4>Class X (SSLC · State Board)</h4>
+              <p>Sri Ramakrishna Vidyaniketana, Shivamogga</p>
+            </div>
+            <div class="lr-score">
+              <strong>92%</strong>
+              <div class="lr-bar"><span style="width: 92%;"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 04 / TECHNICAL CAPABILITIES ======================== -->
+    <section class="section section-tinted" id="skills">
+      <div class="container">
+        <div class="sec-head reveal-up">
+          <div class="sec-index">04</div>
+          <div>
+            <span class="mono-label">INVENTORY · TECHNICAL CAPABILITIES</span>
+            <h2 class="sec-title">Core <span class="accent-cobalt">engineering</span> stack.</h2>
+          </div>
+        </div>
+
+        <div class="skills-showcase">
+          <!-- Interactive 3D Rotating Tech Cube -->
+          <div class="paper-card cube-card reveal-up">
+            <span class="card-corner-label">3D TECH CUBE · DRAG OR HOVER</span>
+            <div class="cube-stage" aria-label="Rotating 3D technology cube displaying Java, SQL, ML, Cloud, NLP, and RD">
+              <div class="cube-orbit" aria-hidden="true">
+                <span class="co-dot co-1"></span>
+                <span class="co-dot co-2"></span>
+                <span class="co-dot co-3"></span>
+              </div>
+              <div class="tech-cube" id="techCube">
+                <div class="cube-face cf-front"><span>JAVA</span><small>OOPs</small></div>
+                <div class="cube-face cf-back"><span>SQL</span><small>MySQL</small></div>
+                <div class="cube-face cf-right"><span>ML</span><small>Scikit</small></div>
+                <div class="cube-face cf-left"><span>NLP</span><small>TF-IDF</small></div>
+                <div class="cube-face cf-top"><span>CLOUD</span><small>GCP/AWS</small></div>
+                <div class="cube-face cf-bottom"><span>RD</span><small>2026</small></div>
+              </div>
+            </div>
+            <p class="cube-hint">Core stack in motion — hover to pause &amp; inspect.</p>
+          </div>
+
+          <div class="skills-grid">
+          <div class="paper-card skill-tile wide reveal-up">
+            <span class="pillar-tag">01 / MACHINE LEARNING &amp; NLP</span>
+            <h3>Modeling, Evaluation &amp; Summarization</h3>
+            <p>Supervised pipelines, concept-drift adaptation, and TF-IDF extractive NLP systems.</p>
+            <div class="tag-row">
+              <span class="spec-tag">ML Fundamentals</span>
+              <span class="spec-tag">Scikit-learn</span>
+              <span class="spec-tag">TensorFlow</span>
+              <span class="spec-tag">NLTK &amp; spaCy</span>
+              <span class="spec-tag">Pandas</span>
+            </div>
+          </div>
+
+          <div class="paper-card skill-tile reveal-up" style="--delay: 0.05s;">
+            <span class="pillar-tag">02 / LANGUAGES</span>
+            <h3>Programming</h3>
+            <div class="tag-row">
+              <span class="spec-tag">Core Java</span>
+              <span class="spec-tag">SQL</span>
+              <span class="spec-tag">Python (ML)</span>
+            </div>
+          </div>
+
+          <div class="paper-card skill-tile reveal-up" style="--delay: 0.09s;">
+            <span class="pillar-tag">03 / DATABASES</span>
+            <h3>Data Layer</h3>
+            <div class="tag-row">
+              <span class="spec-tag">MySQL</span>
+              <span class="spec-tag">DBMS</span>
+            </div>
+          </div>
+
+          <div class="paper-card skill-tile reveal-up" style="--delay: 0.12s;">
+            <span class="pillar-tag">04 / CLOUD</span>
+            <h3>Cloud &amp; Security</h3>
+            <div class="tag-row">
+              <span class="spec-tag">Cloud Computing</span>
+              <span class="spec-tag">Google Cloud</span>
+              <span class="spec-tag">AWS Security</span>
+            </div>
+          </div>
+
+          <div class="paper-card skill-tile reveal-up" style="--delay: 0.15s;">
+            <span class="pillar-tag">05 / WEB &amp; CORE</span>
+            <h3>Foundations</h3>
+            <div class="tag-row">
+              <span class="spec-tag">HTML</span>
+              <span class="spec-tag">CSS</span>
+              <span class="spec-tag">OOPs</span>
+            </div>
+          </div>
+
+          <div class="paper-card skill-tile wide soft-row reveal-up" style="--delay: 0.18s;">
+            <div>
+              <span class="pillar-tag">06 / SOFT SKILLS</span>
+              <h3>Strengths &amp; Work Style</h3>
+            </div>
+            <div class="soft-tags">
+              <span>Adaptability</span>
+              <span>Teamwork</span>
+              <span>Problem-solving</span>
+              <span>Time management</span>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 05 / CERTIFICATIONS ======================== -->
+    <section class="section" id="credentials">
+      <div class="container">
+        <div class="sec-head reveal-up">
+          <div class="sec-index">05</div>
+          <div>
+            <span class="mono-label">VERIFICATION · CREDENTIALS</span>
+            <h2 class="sec-title">Sealed <span class="accent-cobalt">certifications.</span></h2>
+          </div>
+        </div>
+
+        <div class="cert-grid">
+          <article class="paper-card cert-tile reveal-up">
+            <div class="cert-seal seal-cobalt">VERIFIED</div>
+            <span class="mono-label">GOOGLE CLOUD · JUN 2024</span>
+            <h3>Google Cloud Career Launchpad</h3>
+            <p>Cloud Engineer Track</p>
+            <a href="https://www.cloudskillsboost.google/paths/36/course_templates/153/badge" target="_blank" rel="noopener noreferrer" class="cert-cta">
+              View Official Badge ↗
+            </a>
+          </article>
+
+          <article class="paper-card cert-tile reveal-up" style="--delay: 0.08s;">
+            <div class="cert-seal seal-verm">MAY 2025</div>
+            <span class="mono-label">AWS ACADEMY · MAY 2025</span>
+            <h3>AWS Academy Graduate</h3>
+            <p>Cloud Security Foundations</p>
+            <!-- Replace with your exact AWS Credly/badge URL -->
+            <button type="button" class="cert-cta as-btn" data-toast="Paste your exact AWS Academy Credly link in index.html when ready.">
+              Add Credential Link ↗
+            </button>
+          </article>
+
+          <article class="paper-card cert-tile reveal-up" style="--delay: 0.16s;">
+            <div class="cert-seal seal-cobalt">WINGSPAN</div>
+            <span class="mono-label">DATABASE · MAY 2025</span>
+            <h3>Database Management System – Part 2</h3>
+            <p>Verified on Wingspan</p>
+            <!-- Replace with your exact Wingspan certificate URL -->
+            <button type="button" class="cert-cta as-btn" data-toast="Paste your exact Wingspan certificate link in index.html when ready.">
+              Add Wingspan Link ↗
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 06 / CONTACT ======================== -->
+    <section class="section contact-sec" id="contact">
+      <div class="container">
+        <div class="paper-card contact-board reveal-up">
+          <span class="crosshair ch-tl" aria-hidden="true">+</span>
+          <span class="crosshair ch-tr" aria-hidden="true">+</span>
+          <span class="crosshair ch-bl" aria-hidden="true">+</span>
+          <span class="crosshair ch-br" aria-hidden="true">+</span>
+
+          <div class="contact-top-split">
+            <div class="contact-intro">
+              <span class="mono-label">06 · DISPATCH &amp; CONTACT</span>
+              <h2>Let’s build something <span class="accent-cobalt">enduring.</span></h2>
+              <p>Open to Software Engineering, Machine Learning, and Cloud roles in Bengaluru or remote. Send a quick note directly from here or reach out via email, phone, or GitHub.</p>
+              <div class="contact-btns">
+                <a href="mailto:ramyadevaraja21@gmail.com" class="btn-solid">Send Email →</a>
+                <button type="button" class="btn-frame" data-copy="ramyadevaraja21@gmail.com" data-copy-label="Email address">Copy Email</button>
+              </div>
+            </div>
+
+            <!-- Interactive Quick Message Form (opens pre-filled email draft) -->
+            <form class="contact-form" id="contactForm" novalidate>
+              <span class="mono-label">QUICK MESSAGE · MAILTO COMPOSER</span>
+              <div class="cf-row">
+                <label class="cf-field">
+                  <span>Your Name</span>
+                  <input type="text" id="cfName" placeholder="e.g. Hiring Manager / Lecturer" required />
+                </label>
+                <label class="cf-field">
+                  <span>Your Email</span>
+                  <input type="email" id="cfEmail" placeholder="you@company.com" required />
+                </label>
+              </div>
+              <label class="cf-field">
+                <span>Message</span>
+                <textarea id="cfMessage" rows="3" placeholder="Hi Ramya, I saw your 3D portfolio and would love to connect..." required></textarea>
+              </label>
+              <button type="submit" class="btn-solid sm cobalt cf-submit">Prepare Email Draft →</button>
+            </form>
+          </div>
+
+          <div class="contact-grid">
+            <button type="button" class="c-cell" data-copy="+91-8431368770" data-copy-label="Phone number">
+              <span class="mono-label">PHONE · COPY</span>
+              <strong>+91-8431368770</strong>
+            </button>
+
+            <div class="c-cell static">
+              <span class="mono-label">LOCATION</span>
+              <strong>Bengaluru, Karnataka</strong>
+            </div>
+
+            <!-- Replace href with your exact GitHub profile URL -->
+            <a href="https://github.com/Ramya-Devaraja" target="_blank" rel="noopener noreferrer" class="c-cell link" data-github-link>
+              <span class="mono-label">CODE &amp; REPOS</span>
+              <strong>github.com/Ramya-Devaraja ↗</strong>
+            </a>
+
+            <!-- Replace href with your exact LinkedIn profile URL -->
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="c-cell link">
+              <span class="mono-label">NETWORK</span>
+              <strong>LinkedIn ↗</strong>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© <span id="year">2026</span> RAMYA D — ENGINEERING MONOGRAPH &amp; 3D BLUEPRINT</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <!-- ======================== PROJECT DETAILS MODAL ======================== -->
+  <div class="modal-backdrop" id="projectModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeProjectModal" aria-label="Close modal">✕</button>
+      <span class="mono-label" id="modalEyebrow">ARCHITECTURE BRIEF</span>
+      <h3 id="modalTitle">Project Title</h3>
+      <p id="modalSummary" class="modal-summary"></p>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ======================== PRINTABLE RESUME MODAL ======================== -->
+  <div class="modal-backdrop" id="resumeModal" hidden aria-hidden="true">
+    <div class="modal-dialog resume-dialog" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
+      <div class="resume-modal-bar no-print">
+        <span class="mono-label">RESUME SNAPSHOT</span>
+        <div class="resume-modal-actions">
+          <button type="button" class="btn-solid sm" id="printResumeBtn">Print / Save PDF</button>
+          <button type="button" class="modal-close inline" id="closeResumeModal" aria-label="Close resume view">✕</button>
+        </div>
+      </div>
+
+      <article class="resume-sheet" id="resumeSheet">
+        <header class="rs-head">
+          <h2 id="resumeModalTitle">RAMYA D</h2>
+          <p>Bengaluru | +91-8431368770 | ramyadevaraja21@gmail.com | LinkedIn | github.com/Ramya-Devaraja</p>
+        </header>
+
+        <section class="rs-sec">
+          <h4>Objective</h4>
+          <p>Aspiring engineer with foundational skills in cloud computing, software development, databases, and problem-solving. Pursued B.E. in Information Science and Engineering, passionate about learning new concepts and applying them to create useful solutions.</p>
+        </section>
+
+        <section class="rs-sec">
+          <h4>Education</h4>
+          <ul>
+            <li><strong>NMIT, Bengaluru</strong> — B.E. in Information Science and Engineering | CGPA: 8.69 | Dec 2022 – Jun 2026</li>
+            <li><strong>Creative PU College, Udupi (State Board)</strong> — PU, PCMB | 90% | 2020 – 2022</li>
+            <li><strong>Sri Ramakrishna Vidyaniketana, Shivamogga (State Board)</strong> — Class X | 92% | 2020</li>
+          </ul>
+        </section>
+
+        <section class="rs-sec">
+          <h4>Technical Skills</h4>
+          <ul>
+            <li><strong>Programming:</strong> Core Java, SQL (Python applied in ML projects &amp; internship)</li>
+            <li><strong>Machine Learning:</strong> ML Fundamentals, Scikit-learn, Model Training &amp; Evaluation, TensorFlow, NLTK, spaCy, Pandas</li>
+            <li><strong>Web &amp; Database:</strong> HTML, CSS, MySQL, DBMS</li>
+            <li><strong>Cloud &amp; Core Concepts:</strong> Cloud Computing Fundamentals, Object-Oriented Programming (OOPs)</li>
+            <li><strong>Soft Skills:</strong> Adaptability, Teamwork, Problem-solving, Time management</li>
+          </ul>
+        </section>
+
+        <section class="rs-sec">
+          <h4>Projects</h4>
+          <p><strong>Smart Scan AI (NLP/ML Project)</strong> — Extractive summarization of medical and general documents using TF-IDF with NLTK, spaCy, and Pandas. Achieved ~85% relevance score (ROUGE evaluation) and reduced reading time by 60%.</p>
+          <p><strong>Enhanced Adversarial Drift Neural Network (ADNN)</strong> — Concept drift detection and adaptation using GAN-based feature extraction, MMD, and CADT with adaptive learning on streaming data (Python, TensorFlow, Scikit-learn). Published a research paper on the framework and experimental results.</p>
+        </section>
+
+        <section class="rs-sec">
+          <h4>Internship</h4>
+          <p><strong>Machine Learning Intern | BodyClone Innovations Pvt. Ltd.</strong> (Jan 2026 – Feb 2026) — Developed a Crop Recommendation System using Python and ML (Naive Bayes, Decision Tree, KNN, Logistic Regression), achieving <strong>89.5% accuracy</strong>.</p>
+        </section>
+
+        <section class="rs-sec">
+          <h4>Certifications</h4>
+          <ul>
+            <li><strong>Google Cloud Career Launchpad (Cloud Engineer Track)</strong> — Google Cloud Platform (Jun 2024)</li>
+            <li><strong>AWS Academy Graduate – Cloud Security Foundations</strong> — AWS Academy (May 2025)</li>
+            <li><strong>Database Management System – Part 2</strong> — Verified on Wingspan (May 2025)</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </div>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M6 11l6-6 6 6"></path>
+    </svg>
+  </button>
+
+  <script src="workspace3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
