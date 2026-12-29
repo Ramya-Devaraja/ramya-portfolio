@@ -24,23 +24,28 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Theme Toggle (Day Studio ↔ Night Studio Lamp Mode)
+     1. Theme Toggle (Night Studio Default ↔ Day Studio Light Mode)
      ------------------------------------------------------------------------ */
   const themeToggle = document.getElementById("themeToggle");
   const themeLabel = document.getElementById("themeLabel");
-  const savedTheme = localStorage.getItem("ramya-workspace-theme");
+  const THEME_KEY = "ramya-workspace-theme-v2";
+  const savedTheme = localStorage.getItem(THEME_KEY);
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     if (themeLabel) themeLabel.textContent = theme === "day" ? "Night Studio" : "Day Studio";
-    localStorage.setItem("ramya-workspace-theme", theme);
+    localStorage.setItem(THEME_KEY, theme);
   }
 
-  if (savedTheme === "day" || savedTheme === "night") applyTheme(savedTheme);
+  if (savedTheme === "day" || savedTheme === "night") {
+    applyTheme(savedTheme);
+  } else {
+    applyTheme("night");
+  }
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme");
-      applyTheme(current === "night" ? "day" : "night");
+      applyTheme(current === "day" ? "night" : "day");
     });
   }
 
