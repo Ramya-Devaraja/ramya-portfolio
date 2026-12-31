@@ -35,8 +35,8 @@
       target: "#credentials"
     },
     notebook: {
-      label: "Research Notebook",
-      sub: "BodyClone Internship · Education (8.69 CGPA)",
+      label: "Experience Notes",
+      sub: "BodyClone Innovations · ML Internship",
       target: "#experience"
     },
     database: {
@@ -50,8 +50,8 @@
       target: "#contact"
     },
     lamp: {
-      label: "Studio Desk Lamp",
-      sub: "Click to toggle Day / Night Studio!",
+      label: "Desk Lamp",
+      sub: "Toggle Day / Night theme",
       action: "toggleTheme"
     }
   };

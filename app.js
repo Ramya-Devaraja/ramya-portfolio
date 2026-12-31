@@ -1,11 +1,10 @@
 /* ==========================================================================
-   app.js — Archival Blueprint Portfolio Interactions & Hamburger Drawer
+   RAMYA D — Portfolio Interactions
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  // ★ Paste your exact GitHub profile URL once here to update ALL GitHub links!
   const GITHUB_PROFILE_URL = "https://github.com/Ramya-Devaraja";
   if (GITHUB_PROFILE_URL) {
     document.querySelectorAll("[data-github-link]").forEach((a) => {
@@ -20,61 +19,125 @@
     toastEl.textContent = message;
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3000);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
   }
 
   /* ------------------------------------------------------------------------
-     1. Theme Toggle (Night Studio Default ↔ Day Studio Light Mode)
+     1. Theme Toggle (Night default ↔ Light)
      ------------------------------------------------------------------------ */
   const themeToggle = document.getElementById("themeToggle");
   const themeLabel = document.getElementById("themeLabel");
   const THEME_KEY = "ramya-workspace-theme-v2";
   const savedTheme = localStorage.getItem(THEME_KEY);
 
+  const dioThemeText = document.getElementById("dioThemeText");
+  const lampTipText = document.getElementById("lampTipText");
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-    if (themeLabel) themeLabel.textContent = theme === "day" ? "Night Studio" : "Day Studio";
+    if (themeLabel) themeLabel.textContent = theme === "day" ? "Dark" : "Light";
+    if (dioThemeText) dioThemeText.textContent = theme === "day" ? "Day Studio" : "Night Studio";
+    if (lampTipText) lampTipText.textContent = theme === "day" ? "Dark Mode" : "Light Mode";
     localStorage.setItem(THEME_KEY, theme);
   }
 
-  if (savedTheme === "day" || savedTheme === "night") {
-    applyTheme(savedTheme);
-  } else {
-    applyTheme("night");
+  applyTheme(savedTheme === "day" || savedTheme === "night" ? savedTheme : "night");
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute("data-theme");
+    applyTheme(current === "day" ? "night" : "day");
   }
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      applyTheme(current === "day" ? "night" : "day");
-    });
-  }
+  if (themeToggle) themeToggle.addEventListener("click", toggleTheme);
 
-  /* ------------------------------------------------------------------------
-     2. Live Clock & Year
-     ------------------------------------------------------------------------ */
-  const clockEl = document.getElementById("istClock");
-  function updateClock() {
-    if (!clockEl) return;
-    try {
-      const now = new Date().toLocaleTimeString("en-IN", {
-        timeZone: "Asia/Kolkata",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true
-      });
-      clockEl.textContent = `BLR · ${now.toUpperCase()}`;
-    } catch {
-      clockEl.textContent = "BLR · 12.97°N";
+  /* Two-Way Interactive 3D Lab Hotspots & Chips */
+  const hotspots = document.querySelectorAll("[data-lab-obj]");
+  const syncChips = document.querySelectorAll("[data-sync-obj]");
+  const hudText = document.getElementById("hudText");
+  const hudDot = document.getElementById("hudDot");
+  const DEFAULT_HUD = "Click any glowing object inside the lab";
+
+  function setActiveLabObj(key) {
+    hotspots.forEach((h) => {
+      const match = h.dataset.labObj === key;
+      h.classList.toggle("is-active", match);
+      if (match) {
+        const sub = h.dataset.objSub || h.dataset.objTitle || DEFAULT_HUD;
+        if (hudText) hudText.textContent = sub;
+        if (hudDot) hudDot.style.background = getComputedStyle(h).getPropertyValue("--hcol") || "#2dd4bf";
+      }
+    });
+    syncChips.forEach((c) => c.classList.toggle("active", c.dataset.syncObj === key));
+    if (!key) {
+      if (hudText) hudText.textContent = DEFAULT_HUD;
+      if (hudDot) hudDot.style.background = "#2dd4bf";
     }
   }
-  updateClock();
-  setInterval(updateClock, 30000);
+
+  function runLabAction(el) {
+    const action = el.dataset.action;
+    const targetSel = el.dataset.scrollTarget;
+    const key = el.dataset.labObj || el.dataset.syncObj;
+
+    // Brief pulse ripple on matching hotspot
+    const matchHotspot = document.querySelector(`[data-lab-obj="${key}"]`);
+    if (matchHotspot) {
+      matchHotspot.classList.remove("is-pulsing");
+      void matchHotspot.offsetWidth;
+      matchHotspot.classList.add("is-pulsing");
+    }
+
+    if (action === "theme") {
+      toggleTheme();
+      const nowTheme = document.documentElement.getAttribute("data-theme");
+      showToast(nowTheme === "day" ? "Switched to Light Mode" : "Switched to Night Studio");
+      return;
+    }
+
+    if (action === "drift") {
+      const workSec = document.getElementById("work");
+      if (workSec) workSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast("Opening ADNN Research · Live Drift Lab");
+      setTimeout(() => {
+        const trigger = document.querySelector('[data-switch-lab="adnn"]');
+        if (trigger) trigger.click();
+      }, 420);
+      return;
+    }
+
+    if (targetSel) {
+      const target = document.querySelector(targetSel);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        const label = matchHotspot?.dataset.objTitle || targetSel.replace("#", "");
+        showToast(`Navigating to ${label}`);
+      }
+    }
+  }
+
+  hotspots.forEach((hs) => {
+    const key = hs.dataset.labObj;
+    hs.addEventListener("pointerenter", () => setActiveLabObj(key));
+    hs.addEventListener("focus", () => setActiveLabObj(key));
+    hs.addEventListener("pointerleave", () => setActiveLabObj(null));
+    hs.addEventListener("blur", () => setActiveLabObj(null));
+    hs.addEventListener("click", (e) => {
+      e.stopPropagation();
+      runLabAction(hs);
+    });
+  });
+
+  syncChips.forEach((chip) => {
+    const key = chip.dataset.syncObj;
+    chip.addEventListener("pointerenter", () => setActiveLabObj(key));
+    chip.addEventListener("focus", () => setActiveLabObj(key));
+    chip.addEventListener("pointerleave", () => setActiveLabObj(null));
+    chip.addEventListener("blur", () => setActiveLabObj(null));
+    chip.addEventListener("click", () => runLabAction(chip));
+  });
 
   const yearEl = document.getElementById("year");
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  if (yearEl) yearEl.textContent = String(Math.max(2027, new Date().getFullYear()));
 
   /* ------------------------------------------------------------------------
-     3. Reactive Hamburger Drawer (Tablet Portrait, Split-Screen & Android)
+     2. Mobile Drawer
      ------------------------------------------------------------------------ */
   const hamburgerBtn = document.getElementById("hamburgerBtn");
   const mobileDrawer = document.getElementById("mobileDrawer");
@@ -94,23 +157,20 @@
 
   if (hamburgerBtn) {
     hamburgerBtn.addEventListener("click", () => {
-      const isOpen = hamburgerBtn.getAttribute("aria-expanded") === "true";
-      setDrawerOpen(!isOpen);
+      setDrawerOpen(hamburgerBtn.getAttribute("aria-expanded") !== "true");
     });
   }
   if (drawerClose) drawerClose.addEventListener("click", () => setDrawerOpen(false));
   if (drawerBackdrop) drawerBackdrop.addEventListener("click", () => setDrawerOpen(false));
-
   document.querySelectorAll(".drawer-link").forEach((link) => {
     link.addEventListener("click", () => setDrawerOpen(false));
   });
-
   window.addEventListener("resize", () => {
     if (window.innerWidth > 940) setDrawerOpen(false);
   });
 
   /* ------------------------------------------------------------------------
-     4. Reading Progress Bar, Back-to-Top & Active Section Highlight
+     3. Progress Bar, Back-to-Top & Active Section Highlight
      ------------------------------------------------------------------------ */
   const progressBar = document.getElementById("scrollProgress");
   const backToTopBtn = document.getElementById("backToTop");
@@ -123,9 +183,7 @@
       const docH = document.documentElement.scrollHeight - window.innerHeight;
       progressBar.style.width = `${docH > 0 ? Math.min(100, (sy / docH) * 100) : 0}%`;
     }
-    if (backToTopBtn) {
-      backToTopBtn.classList.toggle("visible", sy > 360);
-    }
+    if (backToTopBtn) backToTopBtn.classList.toggle("visible", sy > 360);
 
     let activeId = "about";
     const probe = sy + 180;
@@ -149,10 +207,11 @@
   }
 
   /* ------------------------------------------------------------------------
-     4b. Live Hero Typewriter Role Animation
+     4. Hero Typewriter
      ------------------------------------------------------------------------ */
   const typingEl = document.getElementById("typingRole");
-  if (typingEl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (typingEl && !prefersReducedMotion) {
     const roles = [
       "ML Researcher & Author",
       "Information Science Engineer",
@@ -181,17 +240,50 @@
         if (cIdx === 0) {
           deleting = false;
           rIdx = (rIdx + 1) % roles.length;
-          setTimeout(typeLoop, 320);
+          setTimeout(typeLoop, 300);
           return;
         }
-        setTimeout(typeLoop, 36);
+        setTimeout(typeLoop, 34);
       }
     }
     setTimeout(typeLoop, 1800);
   }
 
   /* ------------------------------------------------------------------------
-     4c. Interactive Project Category Filter Tabs
+     5. Cursor-Following Spotlight Glow + Smooth 3D Perspective Card Tilt
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll(".spotlight-card").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+
+  if (!prefersReducedMotion) {
+    document.querySelectorAll("[data-tilt-card]").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        const ry = (px - 0.5) * 14;
+        const rx = (0.5 - py) * 12;
+        el.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+        el.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+        el.style.setProperty("--sx", `${(px * 100).toFixed(1)}%`);
+        el.style.setProperty("--sy", `${(py * 100).toFixed(1)}%`);
+        el.classList.add("is-tilting");
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.setProperty("--rx", "0deg");
+        el.style.setProperty("--ry", "0deg");
+        el.classList.remove("is-tilting");
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Project Filter Tabs & Visual ↔ Live Lab Switchers
      ------------------------------------------------------------------------ */
   const filterBtns = document.querySelectorAll(".filter-btn");
   const filterCards = document.querySelectorAll("[data-category]");
@@ -219,8 +311,60 @@
     });
   });
 
+  let onDriftVisible = () => {};
+
+  function switchMediaPanel(groupName, tabName) {
+    const group = document.querySelector(`[data-panel-group="${groupName}"]`);
+    if (!group) return;
+    group.querySelectorAll(".mtab").forEach((t) => {
+      const active = t.dataset.tab === tabName;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", String(active));
+    });
+    group.querySelectorAll(".mpane").forEach((p) => {
+      p.classList.toggle("active", p.dataset.pane === tabName);
+    });
+    if (groupName === "adnn" && tabName === "lab") {
+      requestAnimationFrame(() => onDriftVisible());
+    }
+  }
+
+  document.querySelectorAll("[data-panel-group]").forEach((group) => {
+    const name = group.dataset.panelGroup;
+    group.querySelectorAll(".mtab").forEach((tab) => {
+      tab.addEventListener("click", () => switchMediaPanel(name, tab.dataset.tab));
+    });
+  });
+
+  document.querySelectorAll("[data-switch-lab]").forEach((btn) => {
+    btn.addEventListener("click", () => switchMediaPanel(btn.dataset.switchLab, "lab"));
+  });
+
   /* ------------------------------------------------------------------------
-     4d. Quick Contact Message Composer (Pre-filled mailto draft)
+     7. Interactive Crop Recommendation Mini-Predictor
+     ------------------------------------------------------------------------ */
+  const CROP_PRESETS = {
+    rice: { name: "Rice", meta: "Clay / Alluvial · Humid · 24°C" },
+    maize: { name: "Maize", meta: "Warm Loam · Moderate Rain · 26°C" },
+    chickpea: { name: "Chickpea", meta: "Well-drained · Low Humidity · 18°C" }
+  };
+
+  const cropBtns = document.querySelectorAll("[data-crop-preset]");
+  const cropName = document.getElementById("cropName");
+  const cropMeta = document.getElementById("cropMeta");
+
+  cropBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const data = CROP_PRESETS[btn.dataset.cropPreset];
+      if (!data) return;
+      cropBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      if (cropName) cropName.textContent = data.name;
+      if (cropMeta) cropMeta.textContent = data.meta;
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     8. Quick Contact Composer
      ------------------------------------------------------------------------ */
   const contactForm = document.getElementById("contactForm");
   if (contactForm) {
@@ -236,15 +380,13 @@
       const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
       const body = encodeURIComponent(`Hi Ramya,\n\n${message}\n\nBest regards,\n${name}\n(${email})`);
       window.location.href = `mailto:ramyadevaraja21@gmail.com?subject=${subject}&body=${body}`;
-      showToast("Opening your email app with a pre-filled draft!");
+      showToast("Opening email draft...");
     });
   }
 
   /* ------------------------------------------------------------------------
-     5. Scroll Reveal & Metric Counters
+     9. Scroll Reveals & KPI Counters
      ------------------------------------------------------------------------ */
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -254,7 +396,7 @@
         }
       });
     },
-    { threshold: 0.1 }
+    { threshold: 0.08 }
   );
   document.querySelectorAll(".reveal-up").forEach((el) => revealObserver.observe(el));
 
@@ -268,7 +410,7 @@
         const suffix = el.dataset.suffix || "";
         const start = performance.now();
         function tick(now) {
-          const p = Math.min(1, (now - start) / 950);
+          const p = Math.min(1, (now - start) / 900);
           const eased = 1 - Math.pow(1 - p, 3);
           el.textContent = (target * eased).toFixed(decimals) + suffix;
           if (p < 1) requestAnimationFrame(tick);
@@ -282,7 +424,7 @@
   document.querySelectorAll("[data-count]").forEach((el) => countObserver.observe(el));
 
   /* ------------------------------------------------------------------------
-     6. Copy to Clipboard & Info Toasts
+     10. Copy to Clipboard
      ------------------------------------------------------------------------ */
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
@@ -303,25 +445,141 @@
     });
   });
 
-  document.querySelectorAll("[data-toast]").forEach((btn) => {
-    btn.addEventListener("click", () => showToast(btn.dataset.toast));
-  });
-
   /* ------------------------------------------------------------------------
-     7. Internship Model Selector
+     11. Internship Classifier Chips
      ------------------------------------------------------------------------ */
   const modelChips = document.querySelectorAll(".model-chip");
   const modelNote = document.getElementById("modelNote");
+  const modelTrait = document.getElementById("modelTrait");
   modelChips.forEach((chip) => {
     chip.addEventListener("click", () => {
       modelChips.forEach((c) => c.classList.remove("active"));
       chip.classList.add("active");
+      if (modelTrait) modelTrait.textContent = chip.dataset.modelTrait || "";
       if (modelNote) modelNote.textContent = chip.dataset.modelInfo || "";
     });
   });
 
   /* ------------------------------------------------------------------------
-     8. Smart Scan AI TF-IDF Demo
+     12. Interactive 3D Floating Glass Tech Spheres Constellation
+     ------------------------------------------------------------------------ */
+  const spheresStage = document.getElementById("spheresStage");
+  const orbActiveName = document.getElementById("orbActiveName");
+  const orbNodes = Array.from(document.querySelectorAll(".orb-sat"));
+
+  if (spheresStage && orbNodes.length) {
+    let angle = 0;
+    let tilt = 0.34;
+    let velA = 0;
+    let dragging = false;
+    let hoveredOrb = null;
+    let stageHover = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    // 3D spherical distribution so spheres wrap naturally around the ML core
+    const total = orbNodes.length;
+    const baseCoords = orbNodes.map((el, i) => ({
+      el,
+      theta: (i / total) * Math.PI * 2,
+      elev: Math.sin(i * 1.9) * 0.42,
+      phase: i * 1.15
+    }));
+
+    let time = 0;
+    function tickSpheres() {
+      const r = Math.min(spheresStage.clientWidth, spheresStage.clientHeight) * 0.37;
+      if (!prefersReducedMotion) time += 0.016;
+
+      if (dragging) {
+        // user controlling angle & tilt
+      } else if (Math.abs(velA) > 0.0005) {
+        angle += velA;
+        velA *= 0.94;
+      } else if (!stageHover && !prefersReducedMotion) {
+        angle += 0.0055;
+      }
+
+      const cosT = Math.cos(tilt);
+      const sinT = Math.sin(tilt);
+
+      baseCoords.forEach((item) => {
+        const a = item.theta + angle;
+        const bob = Math.sin(time * 1.7 + item.phase) * 0.06;
+        const x0 = Math.cos(a) * r;
+        const y0 = (item.elev + bob) * r * 1.25;
+        const z0 = Math.sin(a) * r;
+
+        const y = y0 * cosT - z0 * sinT;
+        const z = y0 * sinT + z0 * cosT;
+
+        const depth = (z + r) / (2 * r); // 0 (back) -> 1 (front)
+        const scale = item.el === hoveredOrb ? 1.16 : 0.72 + depth * 0.4;
+        const opacity = item.el === hoveredOrb ? 1 : 0.48 + depth * 0.52;
+        const zIdx = item.el === hoveredOrb ? 30 : Math.round(depth * 18) + (z > 0 ? 10 : 1);
+
+        item.el.style.transform = `translate(-50%, -50%) translate3d(${x0.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        item.el.style.opacity = opacity.toFixed(2);
+        item.el.style.zIndex = String(zIdx);
+      });
+
+      requestAnimationFrame(tickSpheres);
+    }
+
+    spheresStage.addEventListener("pointerenter", () => { stageHover = true; });
+    spheresStage.addEventListener("pointerleave", () => {
+      stageHover = false;
+      dragging = false;
+      hoveredOrb = null;
+      if (orbActiveName) orbActiveName.textContent = "Drag to orbit · Hover any sphere";
+    });
+
+    spheresStage.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      velA = 0;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      spheresStage.setPointerCapture?.(e.pointerId);
+    });
+    spheresStage.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      velA = dx * 0.0085;
+      angle += velA;
+      tilt = Math.max(-0.55, Math.min(0.75, tilt + dy * 0.004));
+    });
+    spheresStage.addEventListener("pointerup", () => { dragging = false; });
+    spheresStage.addEventListener("pointercancel", () => { dragging = false; });
+
+    orbNodes.forEach((orb) => {
+      orb.addEventListener("pointerenter", () => {
+        hoveredOrb = orb;
+        if (orbActiveName) orbActiveName.textContent = orb.dataset.orbName || "";
+      });
+      orb.addEventListener("pointerleave", () => {
+        hoveredOrb = null;
+        if (orbActiveName) orbActiveName.textContent = "Drag to orbit · Hover any sphere";
+      });
+    });
+
+    const coreOrb = document.querySelector(".orb-core");
+    if (coreOrb) {
+      coreOrb.addEventListener("pointerenter", () => {
+        if (orbActiveName) orbActiveName.textContent = "TensorFlow / Machine Learning Core";
+      });
+      coreOrb.addEventListener("pointerleave", () => {
+        if (orbActiveName) orbActiveName.textContent = "Drag to orbit · Hover any sphere";
+      });
+    }
+
+    requestAnimationFrame(tickSpheres);
+  }
+
+  /* ------------------------------------------------------------------------
+     13. Smart Scan AI TF-IDF Demo
      ------------------------------------------------------------------------ */
   const docPreview = document.getElementById("docPreview");
   const runScanBtn = document.getElementById("runScanBtn");
@@ -339,21 +597,21 @@
     const keptWords = countWords(docPreview.querySelectorAll('.doc-sentence[data-salience="high"]'));
     const reductionPct = totalWords > 0 ? Math.round((1 - keptWords / totalWords) * 100) : 0;
 
-    if (scanWords) scanWords.textContent = `Original: ${totalWords} words`;
+    if (scanWords) scanWords.textContent = `${totalWords} words`;
     runScanBtn.addEventListener("click", () => {
       docPreview.classList.add("scanned");
-      if (scanWords) scanWords.textContent = `Extracted: ${keptWords} / ${totalWords} words`;
-      if (scanReduction) scanReduction.textContent = `${reductionPct}% shorter · Key lines kept`;
+      if (scanWords) scanWords.textContent = `${keptWords} / ${totalWords} words`;
+      if (scanReduction) scanReduction.textContent = `${reductionPct}% shorter`;
     });
     resetScanBtn.addEventListener("click", () => {
       docPreview.classList.remove("scanned");
-      if (scanWords) scanWords.textContent = `Original: ${totalWords} words`;
+      if (scanWords) scanWords.textContent = `${totalWords} words`;
       if (scanReduction) scanReduction.textContent = "Click scan to extract";
     });
   }
 
   /* ------------------------------------------------------------------------
-     9. Enhanced ADNN Live Drift Monitor
+     14. Enhanced ADNN Live Drift Monitor
      ------------------------------------------------------------------------ */
   const driftCanvas = document.getElementById("driftChartCanvas");
   const triggerDriftBtn = document.getElementById("triggerDriftBtn");
@@ -376,15 +634,16 @@
       driftActive = false;
       driftRecoveryTimer = 0;
       if (driftStatusBadge) {
-        driftStatusBadge.textContent = "Stream Stable";
+        driftStatusBadge.textContent = "Stable";
         driftStatusBadge.classList.remove("drifting");
       }
     }
 
     function sizeDriftCanvas() {
       const rect = driftCanvas.parentElement.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
       dw = Math.max(220, rect.width);
-      dh = Math.max(180, rect.height);
+      dh = Math.max(175, rect.height);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       driftCanvas.width = Math.round(dw * dpr);
       driftCanvas.height = Math.round(dh * dpr);
@@ -403,20 +662,20 @@
         if (driftRecoveryTimer < 9) {
           aVal = 90 - driftRecoveryTimer * 1.55 + noise;
           if (driftStatusBadge) {
-            driftStatusBadge.textContent = "Drift Detected · MMD + CADT";
+            driftStatusBadge.textContent = "Drift Detected";
             driftStatusBadge.classList.add("drifting");
           }
         } else if (driftRecoveryTimer < 26) {
           const rec = (driftRecoveryTimer - 9) / 17;
           aVal = 77 + rec * 14 + noise * 0.7;
           if (driftStatusBadge) {
-            driftStatusBadge.textContent = "Adapting Weights...";
+            driftStatusBadge.textContent = "Adapting...";
             driftStatusBadge.classList.add("drifting");
           }
         } else {
           aVal = 91.2 + noise * 0.8;
           if (driftStatusBadge) {
-            driftStatusBadge.textContent = "ADNN Adapted · Recovered";
+            driftStatusBadge.textContent = "Recovered";
             driftStatusBadge.classList.remove("drifting");
           }
         }
@@ -429,11 +688,12 @@
     }
 
     function drawChart() {
+      if (!dw || !dh) return;
       const bp = document.documentElement.getAttribute("data-theme") === "night";
       const gridColor = bp ? "rgba(132,198,235,0.14)" : "rgba(20,27,43,0.1)";
       const labelColor = bp ? "rgba(193,207,228,0.8)" : "rgba(60,67,84,0.8)";
-      const cobalt = bp ? "#4fd1e8" : "#1d4ed8";
-      const muted = bp ? "#7b93b5" : "#6b7387";
+      const cobalt = bp ? "#38bdf8" : "#2563eb";
+      const muted = bp ? "#7b93b5" : "#64748b";
 
       dctx.clearRect(0, 0, dw, dh);
       const padL = 36, padR = 14, padT = 18, padB = 20;
@@ -441,7 +701,7 @@
       const plotH = dh - padT - padB;
       const minY = 45, maxY = 100;
 
-      dctx.font = '10px "JetBrains Mono", monospace';
+      dctx.font = '10px "DM Mono", monospace';
       dctx.fillStyle = labelColor;
       dctx.strokeStyle = gridColor;
       dctx.lineWidth = 1;
@@ -475,25 +735,24 @@
       drawSeries(adaptiveSeries, cobalt, 2.5, false);
     }
 
+    onDriftVisible = () => { sizeDriftCanvas(); drawChart(); };
     resetStream();
-    sizeDriftCanvas();
     window.addEventListener("resize", () => { sizeDriftCanvas(); drawChart(); });
     if (triggerDriftBtn) triggerDriftBtn.addEventListener("click", () => { driftActive = true; driftRecoveryTimer = 0; });
     if (resetDriftBtn) resetDriftBtn.addEventListener("click", () => { resetStream(); drawChart(); });
 
-    drawChart();
     setInterval(() => {
       if (!prefersReducedMotion) pushPoint();
-      drawChart();
+      if (dw && dh) drawChart();
     }, 240);
   }
 
   /* ------------------------------------------------------------------------
-     10. Project Details Modal & Printable Resume Modal
+     15. Project Details & Resume Modals
      ------------------------------------------------------------------------ */
   const PROJECT_NOTES = {
     adnn: {
-      eyebrow: "PUBLISHED RESEARCH · ARCHITECTURE BRIEF",
+      eyebrow: "Published Research",
       title: "Enhanced Adversarial Drift Neural Network (ADNN)",
       summary: "Detects distributional shifts in real-time data streams and triggers adaptive model updates before accuracy degrades.",
       points: [
@@ -503,7 +762,7 @@
       ]
     },
     smartscan: {
-      eyebrow: "NLP PIPELINE · ARCHITECTURE BRIEF",
+      eyebrow: "NLP Pipeline",
       title: "Smart Scan AI — Extractive Summarization",
       summary: "Compresses long unstructured medical and general documents into concise, factual summaries.",
       points: [
